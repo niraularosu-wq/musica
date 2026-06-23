@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Cart — टुङ डुङ ट्याँडाउ</title>
+</head><body><nav>
+  <span class="logo-text">टुङडुङ <span>🎵</span></span>
+  <ul class="navigation">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="instruments.html">Instruments</a></li>
+    <li><a href="notes.html">🛒 Cart</a></li>
+  </ul>
+  <div class="search"><input type="text" placeholder="Search instruments…"></div>
+  <div class="login"><button>Login</button><button>Sign Up</button></div>
+</nav>
+<div style="height:70px"></div>
+<div class="cart-wrap">
+  <table>
+    <caption>Your Cart <span style="font-size:16px;font-weight:600;color:#6B7280;">(4 items)</span></caption>
+    <thead><tr><th>Item</th><th>Price</th><th>Quantity</th><th>Total</th></tr></thead>
+    <tbody><tr>
+  <td><div class="cart1">
+    <div class="cart2"><img src="https://media.istockphoto.com/id/845757886/photo/old-brass-school-bell-isolated-on-white.webp?a=1&b=1&s=612x612&w=0&k=20&c=PbVfQzmOXfuU_K4DOK0Bkqb7YWrGzo2dODXFu--r8dU=" alt="Bell"></div>
+    <div class="cart3">
+      <h2>Bell</h2>
+      <p>(Top selling)</p>
+      <pre><del>$75</del> → $50 <span style="color:#6B7280;font-size:12px;">(3-day deal)</span></pre>
+    </div>
+  </div></td>
+  <td class="price-col">$50</td>
+  <td><div class="qty-ctrl">
+    <button onclick="changeQty(this,-1)">−</button>
+    <span class="qty-val">2</span>
+    <button onclick="changeQty(this,1)">+</button>
+  </div></td>
+  <td class="price-col" id="total-bell">$100</td>
+</tr><tr>
+  <td><div class="cart1">
+    <div class="cart2"><img src="https://media.istockphoto.com/id/1498118554/photo/png-acoustic-guitar-isolated-on-transparent-background.webp?a=1&b=1&s=612x612&w=0&k=20&c=qvvIw0-vlfH48YZGKeSr5fbsX6om0rzSdW1nBxmbsRU=" alt="Guitar"></div>
+    <div class="cart3">
+      <h2>Guitar</h2>
+      <p>(Most popular)</p>
+      <pre><del>$275</del> → $220 <span style="color:#6B7280;font-size:12px;">(3-day deal)</span></pre>
+    </div>
+  </div></td>
+  <td class="price-col">$220</td>
+  <td><div class="qty-ctrl">
+    <button onclick="changeQty(this,-1)">−</button>
+    <span class="qty-val">1</span>
+    <button onclick="changeQty(this,1)">+</button>
+  </div></td>
+  <td class="price-col" id="total-guitar">$220</td>
+</tr><tr>
+  <td><div class="cart1">
+    <div class="cart2"><img src="https://media.istockphoto.com/id/134093223/photo/violin.webp?a=1&b=1&s=612x612&w=0&k=20&c=1P-G4tdtBYnBOTsX3QeTb9jbkIgX5TayWcitnXkN9X4=" alt="Violin"></div>
+    <div class="cart3">
+      <h2>Violin</h2>
+      <p>(Top selling)</p>
+      <pre><del>$395</del> → $310 <span style="color:#6B7280;font-size:12px;">(3-day deal)</span></pre>
+    </div>
+  </div></td>
+  <td class="price-col">$310</td>
+  <td><div class="qty-ctrl">
+    <button onclick="changeQty(this,-1)">−</button>
+    <span class="qty-val">0</span>
+    <button onclick="changeQty(this,1)">+</button>
+  </div></td>
+  <td class="price-col" id="total-violin">$0</td>
+</tr><tr>
+  <td><div class="cart1">
+    <div class="cart2"><img src="https://media.istockphoto.com/id/1192233689/photo/side-shot-of-a-modern-drum-kit.webp?a=1&b=1&s=612x612&w=0&k=20&c=bJntepm0lh-9Ay-YyVkdFpwb6DJXauoSlh3j2lnjX5Y=" alt="Drumset"></div>
+    <div class="cart3">
+      <h2>Drumset</h2>
+      <p>(Most popular)</p>
+      <pre><del>$600</del> → $500 <span style="color:#6B7280;font-size:12px;">(3-day deal)</span></pre>
+    </div>
+  </div></td>
+  <td class="price-col">$500</td>
+  <td><div class="qty-ctrl">
+    <button onclick="changeQty(this,-1)">−</button>
+    <span class="qty-val">1</span>
+    <button onclick="changeQty(this,1)">+</button>
+  </div></td>
+  <td class="price-col" id="total-drumset">$500</td>
+</tr></tbody>
+  </table>
+</div>
+<div class="checkout">
+  <div class="checkout-total">Grand Total: <span class="amt" id="grand-total">$820</span></div>
+  <button onclick="alert('Order placed! Thank you 🎵')">Checkout Now</button>
+</div>
+<script>
+function changeQty(btn, delta) {
+  const row = btn.closest('tr');
+  const valEl = row.querySelector('.qty-val');
+  const price = parseInt(row.querySelector('.price-col').textContent.replace('$',''));
+  let qty = parseInt(valEl.textContent) + delta;
+  if (qty < 0) qty = 0;
+  valEl.textContent = qty;
+  const totalCells = row.querySelectorAll('.price-col');
+  totalCells[1].textContent = '$' + (price * qty);
+  updateGrand();
+}
+function updateGrand() {
+  let t = 0;
+  document.querySelectorAll('tbody tr').forEach(r => {
+    const cells = r.querySelectorAll('.price-col');
+    t += parseInt(cells[1].textContent.replace('$','') || 0);
+  });
+  document.getElementById('grand-total').textContent = '$' + t;
+}
+</script><footer>
+  <div class="article">
+    <div class="learn"><h1>🚚 Delivery</h1><p>All over Nepal</p><p>Cash on delivery</p></div>
+    <div class="learn"><h1>💳 We Accept</h1><p>Visa debit/credit</p><p>eSewa, Khalti, FonePay</p></div>
+    <div class="learn"><h1>🛡️ Services</h1><p>Lifetime service warranty</p><p>100-day replacement</p></div>
+    <div class="learn"><h1>🎵 Products</h1><p>Reputed global brands</p><p>Local items on request</p></div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 टुङ डुङ ट्याँडाउ. All rights reserved.</span>
+    <span class="footer-copy">Made with ❤️ in Nepal</span>
+  </div>
+</footer></body></html>
